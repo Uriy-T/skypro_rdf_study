@@ -33,7 +33,8 @@ INSTALLED_APPS = [
     'courses',
     'users',
     'django_filters',
-    'rest_framework_simplejwt'
+    'rest_framework_simplejwt',
+    'drf_yasg'
 
 ]
 
