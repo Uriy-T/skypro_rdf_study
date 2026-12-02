@@ -1,4 +1,3 @@
-
 import os
 from dotenv import load_dotenv
 from pathlib import Path
@@ -149,3 +148,16 @@ SIMPLE_JWT = {
 
 # User model
 AUTH_USER_MODEL = 'users.MainUser'
+
+SWAGGER_SETTINGS = {
+    'USE_SESSION_AUTH': False,
+
+    'SECURITY_DEFINITIONS': {
+        'Bearer': {
+            'type': 'apiKey',
+            'name': 'Authorization',
+            'in': 'header',
+            'description': 'Введите токен в формате: Bearer <ваш_JWT_токен>'
+        }
+    }
+}
