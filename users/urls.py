@@ -5,21 +5,22 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView
 )
 from users.views import (
-# USERS CBV
+    # USERS CBV
     CreateUserAPIView,
     ListUserAPIView,
     SingleUserAPIView,
     UpdateUserAPIView,
     DeleteUserAPIView,
-# PAYMENTS CBV
+    # PAYMENTS CBV
     CreatePaymentAPIView,
     SinglePaymentsAPI,
     UserPaymentsListAPI,
     UpdatePaymentAPIView,
     DeletePaymentAPIView,
-# SUBSCRIPTIONS CBV
+    # SUBSCRIPTIONS CBV
     CreateSubscriptionAPIView,
     DeleteSubscriptionAPIView)
+from users.webhooks import StripeWebhookView
 
 app_name = UsersConfig.name
 
@@ -45,5 +46,8 @@ urlpatterns = [
     # Subscription operations
     path('subscription/create', CreateSubscriptionAPIView.as_view(), name='create_subscription'),
     path('subscription/delete', DeleteSubscriptionAPIView.as_view(), name='delete_subscription'),
+
+    # WebHook URL's
+    path('webhooks/stripe/', StripeWebhookView.as_view(), name='stripe_webhook')
 
 ]
