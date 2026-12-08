@@ -1,5 +1,6 @@
 from rest_framework import generics, status
 from rest_framework.filters import OrderingFilter
+from rest_framework.response import Response
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.permissions import AllowAny
 from drf_yasg.utils import swagger_auto_schema
@@ -10,7 +11,10 @@ from users.serializers import (UsersRetrieveSerializer,
                                UsersCreateSerializer,
                                UsersUpdateSerializer,
                                PaymentsSerializer,
+                               PaymentInitSerializer,
                                SubscriptionSerializer)
+
+from users.services import pay_for_course
 
 
 # Users CRUD________________
@@ -122,20 +126,29 @@ class CreatePaymentAPIView(generics.CreateAPIView):
     Регистрация платежа.
     """
 
-    serializer_class = PaymentsSerializer
-    queryset = Payments.objects.all()
+    serializer_class = PaymentInitSerializer
 
     @swagger_auto_schema(
         responses={
-            status.HTTP_201_CREATED: PaymentsSerializer,
-            status.HTTP_400_BAD_REQUEST: 'Ошибка валидации (например, отрицательная сумма)',
+            status.HTTP_201_CREATED: openapi.Response(
+                description="Ссылка на оплату успешно создана",
+                examples={"application/json": {"checkout_url": "https://checkout.stripe.com/..."}}
+            ),
+            status.HTTP_400_BAD_REQUEST: 'Ошибка валидации',
             status.HTTP_401_UNAUTHORIZED: 'Неавторизованный доступ',
             status.HTTP_403_FORBIDDEN: 'Доступ запрещен',
             status.HTTP_500_INTERNAL_SERVER_ERROR: 'Внутренняя ошибка сервера'
         }
     )
-    def post(self, request, *args, **kwargs):
-        return super().post(request, *args, **kwargs)
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        course_id = serializer.validated_data.get('course_id')
+
+        payment_url = pay_for_course(request.user, course_id)
+
+        return Response({'payment_url': payment_url}, status=status.HTTP_201_CREATED)
 
 
 class UserPaymentsListAPI(generics.ListAPIView):
