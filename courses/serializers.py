@@ -11,10 +11,14 @@ class LessonSerializer(ModelSerializer):
 
 
 class CourseSerializer(ModelSerializer):
-    lessons_count = SerializerMethodField()
-    subscription_status = SerializerMethodField()
-    lessons_list = LessonSerializer(many=True, read_only=True, source='lessons')
-
+    lessons_count = SerializerMethodField(label='Количество уроков')
+    subscription_status = SerializerMethodField(label='Статус подписки')
+    lessons_list = LessonSerializer(
+        many=True,
+        read_only=True,
+        source='lessons',
+        label='Список уроков, входящих в курс'
+    )
 
     class Meta:
         model = CourseModel

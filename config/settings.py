@@ -1,4 +1,3 @@
-
 import os
 from dotenv import load_dotenv
 from pathlib import Path
@@ -33,7 +32,9 @@ INSTALLED_APPS = [
     'courses',
     'users',
     'django_filters',
-    'rest_framework_simplejwt'
+    'rest_framework_simplejwt',
+    'drf_yasg',
+    'corsheaders'
 
 ]
 
@@ -45,6 +46,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'corsheaders.middleware.CorsMiddleware'
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -148,3 +150,19 @@ SIMPLE_JWT = {
 
 # User model
 AUTH_USER_MODEL = 'users.MainUser'
+
+SWAGGER_SETTINGS = {
+    'USE_SESSION_AUTH': False,
+
+    'SECURITY_DEFINITIONS': {
+        'Bearer': {
+            'type': 'apiKey',
+            'name': 'Authorization',
+            'in': 'header',
+            'description': 'Введите токен в формате: Bearer <ваш_JWT_токен>'
+        }
+    }
+}
+
+# Integration access
+STRIPE_WEBHOOK_SECRET = os.getenv('STRIPE_WEBHOOK_SECRET')

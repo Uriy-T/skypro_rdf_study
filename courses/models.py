@@ -26,6 +26,15 @@ class CourseModel(models.Model):
         verbose_name='Автор'
     )
 
+    price = models.DecimalField(
+        default=0.0,
+        max_digits=9,
+        decimal_places=2,
+        null=False,
+        blank=False,
+        verbose_name='Стоимость курса/урока'
+    )
+
     def __str__(self):
         return self.course_title
 

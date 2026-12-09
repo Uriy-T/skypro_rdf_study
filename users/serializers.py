@@ -1,11 +1,12 @@
 from django.contrib.auth.hashers import make_password
 from rest_framework.exceptions import ValidationError
-from rest_framework.serializers import ModelSerializer
+from rest_framework import serializers
 
 from users.models import MainUser, Payments, Subscription
+from courses.models import CourseModel
 
 
-class PaymentsSerializer(ModelSerializer):
+class PaymentsSerializer(serializers.ModelSerializer):
     """
     Сериализатор объектов платежей
     """
@@ -14,8 +15,17 @@ class PaymentsSerializer(ModelSerializer):
         model = Payments
         fields = '__all__'
 
+class PaymentInitSerializer(serializers.Serializer):
+    course_id = serializers.IntegerField()
 
-class UsersCreateSerializer(ModelSerializer):
+    def validate_course_id(self, value):
+
+        if not CourseModel.objects.filter(id=value).exists():
+            raise serializers.ValidationError("Курс с таким ID не найден.")
+        return value
+
+
+class UsersCreateSerializer(serializers.ModelSerializer):
     """
     Сериализатор созданния пользователя
     """
@@ -48,7 +58,7 @@ class UsersCreateSerializer(ModelSerializer):
         return make_password(value)
 
 
-class UsersRetrieveSerializer(ModelSerializer):
+class UsersRetrieveSerializer(serializers.ModelSerializer):
     """
     Сериализатор получения пользователя/ей.
     """
@@ -75,7 +85,7 @@ class UsersRetrieveSerializer(ModelSerializer):
                   ]
 
 
-class UsersUpdateSerializer(ModelSerializer):
+class UsersUpdateSerializer(serializers.ModelSerializer):
     """
     Сериализатор обновления пользователя
     """
@@ -108,7 +118,7 @@ class UsersUpdateSerializer(ModelSerializer):
         return make_password(value)
 
 
-class SubscriptionSerializer(ModelSerializer):
+class SubscriptionSerializer(serializers.ModelSerializer):
     """
     Сериализатор объектов подписки на курсы
     """
