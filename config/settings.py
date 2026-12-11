@@ -166,3 +166,18 @@ SWAGGER_SETTINGS = {
 
 # Integration access
 STRIPE_WEBHOOK_SECRET = os.getenv('STRIPE_WEBHOOK_SECRET')
+
+# URL broker
+CELERY_BROKER_URL = 'redis://localhost:6379'
+
+# URL broker_result
+CELERY_RESULT_BACKEND = 'redis://localhost:6379'
+
+# Celery timezone
+CELERY_TIMEZONE = "Europe/Samara"
+
+# Task trace
+CELERY_TASK_TRACK_STARTED = True
+
+# Максимальное время на выполнение задачи
+CELERY_TASK_TIME_LIMIT = 30 * 60
