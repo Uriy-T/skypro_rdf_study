@@ -96,7 +96,7 @@ class UpdateUserAPIView(generics.UpdateAPIView):
             status.HTTP_500_INTERNAL_SERVER_ERROR: 'Внутренняя ошибка сервера'
         }
     )
-    def put(self, request, *args, **kwargs):  # Для PATCH продублируй для def patch
+    def put(self, request, *args, **kwargs):
         return super().put(request, *args, **kwargs)
 
 
