@@ -8,6 +8,7 @@ from courses.models import CourseModel, LessonModel
 from courses.paginators import CoursesPagination, LessonsPagination
 from courses.serializers import CourseSerializer, LessonSerializer
 from users.permissions import StudyMaterialsPermission
+from courses.tasks import send_update_notification
 
 
 # Courses CRUD
@@ -28,6 +29,17 @@ class CoursesViewSet(ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
+
+    def perform_update(self, serializer):
+        course = serializer.save()
+        subscribers = course.subscribers.select_related('user').all()
+        emails = [subscriber.user.email for subscriber in subscribers if subscriber.user.email]
+
+        if emails:
+            send_update_notification.delay(
+                course_title=course.course_title,
+                subscribers_emails=emails
+            )
 
     def get_queryset(self):
         user = self.request.user

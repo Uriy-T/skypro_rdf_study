@@ -17,7 +17,7 @@ SECRET_KEY = 'django-insecure-%)%cafn)buufqkf8tj%462tm!+sddl6++!^7$@=!llu4_%1kza
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True if os.getenv('DEBUG') == 'True' else False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['web']
 
 # Application definition
 
@@ -34,7 +34,8 @@ INSTALLED_APPS = [
     'django_filters',
     'rest_framework_simplejwt',
     'drf_yasg',
-    'corsheaders'
+    'corsheaders',
+    'django_celery_beat'
 
 ]
 
@@ -123,11 +124,19 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# MAILERS = {
+#     "default": {
+#         "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+#         "OPTIONS": {
+#             "host": "smtp.yandex.ru",
+#             "port": 465,
+#             "use_ssl": True,
+#             "use_tls": False,
+#             "username": os.getenv('MAIL_FROM'),
+#             "password": os.getenv('MAIL_APP_PASS'),
+#         },
+#     },
+# }
 
 # REST settings
 REST_FRAMEWORK = {
@@ -166,3 +175,51 @@ SWAGGER_SETTINGS = {
 
 # Integration access
 STRIPE_WEBHOOK_SECRET = os.getenv('STRIPE_WEBHOOK_SECRET')
+
+# URL broker
+CELERY_BROKER_URL = 'redis://localhost:6379/0'
+
+# URL broker_result
+CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
+
+# Celery timezone
+CELERY_TIMEZONE = "Europe/Samara"
+
+# Task trace
+CELERY_TASK_TRACK_STARTED = True
+
+# Максимальное время на выполнение задачи
+CELERY_TASK_TIME_LIMIT = 30 * 60
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.yandex.ru'
+EMAIL_PORT = 465
+EMAIL_USE_TLS = False
+EMAIL_USE_SSL = True
+EMAIL_HOST_USER = os.getenv('MAIL_FROM')
+EMAIL_HOST_PASSWORD = os.getenv('MAIL_APP_PASS')
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+# Cache redis settings
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+        'LOCATION': 'redis://127.0.0.1:6379/1',
+        'OPTIONS': {
+            'protocol': 2,
+        }
+    }
+}
+
+# Celery-Beat settings
+CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
+
+CELERY_BEAT_SCHEDULE = {
+    'deactivate_inactive_users': {
+        'task': 'users.tasks.deactivate_inactive_users',
+        'schedule': timedelta(minutes=1),
+    }
+}

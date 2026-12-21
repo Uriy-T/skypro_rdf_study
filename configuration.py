@@ -10,6 +10,7 @@ LESSONS_FIXTURE = PROJECT_ROOT/ 'courses/management/fixtures/lessons_fixtures.js
 # Users path's
 USES_FIXTURE = PROJECT_ROOT/ 'users/management/fixtures/users_fixture.json'
 PAYMENTS_FIXTURE = PROJECT_ROOT/ 'users/management/fixtures/payments_fixture.json'
+SUBSCRIPTION_FIXTURE = PROJECT_ROOT/ 'users/management/fixtures/subscription.json'
 
 # Regexp's
 

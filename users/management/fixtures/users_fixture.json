@@ -1,40 +1,136 @@
 [
-  {
-    "model": "users.mainuser",
-    "pk": 1,
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$mY0zYnQ4dUZ3cjVq$2v7GZ3Z5y4Z1x3Z1x3Z1x3Z1x3Z1x3Z1x3Z1x3Z1x3=",
-      "last_login": null,
-      "is_superuser": true,
-      "username": "st_super_user_django",
-      "first_name": "",
-      "last_name": "",
-      "email": "admin@example.com",
-      "is_staff": true,
-      "is_active": true,
-      "date_joined": "2023-10-01T12:00:00Z",
-      "phone_number": "+79991234567",
-      "city": "Москва",
-      "avatar": ""
-    }
-  },
-  {
-    "model": "users.mainuser",
-    "pk": 2,
-    "fields": {
-      "password": "pbkdf2_sha256$870000$MyL8yM2Z1wO4jXk2$8R4qB...",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "test_user",
-      "first_name": "",
-      "last_name": "",
-      "email": "user@example.com",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2023-10-01T12:00:00Z",
-      "phone_number": "",
-      "city": "Санкт-Петербург",
-      "avatar": ""
-    }
+{
+  "model": "users.mainuser",
+  "pk": 1,
+  "fields": {
+    "password": "just_pass",
+    "last_login": "2026-12-15T06:30:27Z",
+    "is_superuser": false,
+    "username": "st_super_user_django",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-18T06:15:06.296Z",
+    "email": "admin@example.com",
+    "phone_number": "",
+    "city": "",
+    "avatar": "",
+    "groups": [],
+    "user_permissions": []
   }
+},
+{
+  "model": "users.mainuser",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$870000$MyL8yM2Z1wO4jXk2$8R4qB...",
+    "last_login": "2026-10-15T06:30:27Z",
+    "is_superuser": false,
+    "username": "test_user",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-18T06:15:06.298Z",
+    "email": "user@example.com",
+    "phone_number": "",
+    "city": "",
+    "avatar": "",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.mainuser",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$eID7AymBSxcfNlquFmsQcY$6hXRGK2Gq7jM4yqTbQPdUgPqHUSJjXS4voltk1K/ifc=",
+    "last_login": "2026-12-15T06:30:27Z",
+    "is_superuser": true,
+    "username": "super",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-20T12:57:26Z",
+    "email": "kaliban1111@gmail.com",
+    "phone_number": "",
+    "city": "",
+    "avatar": "",
+    "groups": [
+      2
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.mainuser",
+  "pk": 6,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$uMbJ0n5JgsrmLBdw1xBy23$Mew5JBQ701r/GQUkFiZx/fqPxe2HJLmodrm+RAg+4+g=",
+    "last_login": "2026-12-15T06:30:27Z",
+    "is_superuser": false,
+    "username": "TestModerator",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-20T14:30:23Z",
+    "email": "test_moderator@example.net",
+    "phone_number": "",
+    "city": "Челябинск",
+    "avatar": "",
+    "groups": [
+      1
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.mainuser",
+  "pk": 7,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$v8dw9TlxEk6wruU8Cz9Xsl$+hJvJxy9sH/r4y0o1dl0IT6p6qEWQ6eCIo4Ihu0b48A=",
+    "last_login": "2026-10-25T06:30:27Z",
+    "is_superuser": false,
+    "username": "TestTutor",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-21T10:07:04Z",
+    "email": "test_tutor@example.net",
+    "phone_number": "",
+    "city": "Челябинск",
+    "avatar": "",
+    "groups": [
+      2
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.mainuser",
+  "pk": 8,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$Fska7RmZOagK1m3nrmsIVi$++j1wxeP9NOs/cdKA9e/bs4iLRZfxIQCv6L9I3KUlC4=",
+    "last_login": "2026-12-15T06:30:27Z",
+    "is_superuser": false,
+    "username": "TestTutor2",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-21T18:04:56Z",
+    "email": "test_tutor2@example.net",
+    "phone_number": "",
+    "city": "",
+    "avatar": "",
+    "groups": [
+      2
+    ],
+    "user_permissions": []
+  }
+}
 ]

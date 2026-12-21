@@ -30,7 +30,8 @@ class Command(BaseCommand):
             new_course = CourseModel.objects.create(
                 course_title=course['course_title'],
                 course_preview=course.get('course_preview', ''),
-                description=course.get('description', '')
+                description=course.get('description', ''),
+                price=course.get('price', '')
             )
 
             self.stdout.write(self.style.SUCCESS(f'Курс "{new_course.course_title}" создан.'))
