@@ -1,0 +1,22 @@
+# Переменые окружения
+.env
+.env.*
+
+# Git фыайлы
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Файлы среды разработки.
+.idea/
+.vscode/
+
+# Docker-файлы
+Dockerfile
+docker-compose.yml
+.dockerignore
