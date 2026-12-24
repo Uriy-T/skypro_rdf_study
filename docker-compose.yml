@@ -1,0 +1,79 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${NAME}
+      POSTGRES_USER: ${USER}
+      POSTGRES_PASSWORD: ${PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${USER}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: .
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  worker:
+    build: .
+    command: celery -A config worker -l INFO -P eventlet
+    env_file: .env
+    depends_on:
+      - redis
+      - db
+
+  beat:
+    build: .
+    command: celery -A config beat -l INFO
+    env_file: .env
+    depends_on:
+      - redis
+      - db
+
+  stripe:
+    image: stripe/stripe-cli:latest
+    command: listen --events checkout.session.completed --forward-to http://web:8000/webhooks/stripe/
+    depends_on:
+      - web
+    environment:
+      - STRIPE_API_KEY=${STRIPE_API_KEY}
+      - STRIPE_DEVICE_NAME=django_docker
+
+  init:
+    build: .
+    command: sh -c "python manage.py migrate
+      && python manage.py add_users
+      && python manage.py add_courses
+      && python manage.py add_lessons
+      && python manage.py add_payments
+      && python manage.py add_subscription"
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

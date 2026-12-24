@@ -1,0 +1,182 @@
+[
+{
+  "model": "courses.lessonmodel",
+  "pk": 1,
+  "fields": {
+    "lesson_title": "Знакомство с интерфейсом",
+    "description": "Пройдемся по основным разделам интерфейса, чтобы знать, где что лежит.",
+    "lesson_preview": "lessons/previews/blender.jpg",
+    "video_link": "https://rutube.ru/video/076ffa492d888e8af0963400bc06cc61/",
+    "course_bind": 1,
+    "owner": null
+  }
+},
+{
+  "model": "courses.lessonmodel",
+  "pk": 2,
+  "fields": {
+    "lesson_title": "Базовые трансформации объектов",
+    "description": "Научимся перемещать, вращать и масштабировать 3D-объекты.",
+    "lesson_preview": "lessons/previews/blender.jpg",
+    "video_link": "https://rutube.ru/video/076ffa492d888e8af0963400bc06cc61/",
+    "course_bind": 1,
+    "owner": null
+  }
+},
+{
+  "model": "courses.lessonmodel",
+  "pk": 3,
+  "fields": {
+    "lesson_title": "Введение в цифровой скульптинг",
+    "description": "Разберемся с кистями и научимся создавать базовые формы.",
+    "lesson_preview": "lessons/previews/zbrush.jpg",
+    "video_link": "https://rutube.ru/video/076ffa492d888e8af0963400bc06cc61/",
+    "course_bind": 2,
+    "owner": null
+  }
+},
+{
+  "model": "courses.lessonmodel",
+  "pk": 4,
+  "fields": {
+    "lesson_title": "Создание детализированной головы персонажа",
+    "description": "Пошаговый процесс лепки головы с использованием различных кистей.",
+    "lesson_preview": "lessons/previews/zbrush.jpg",
+    "video_link": "https://rutube.ru/video/076ffa492d888e8af0963400bc06cc61/",
+    "course_bind": 2,
+    "owner": null
+  }
+},
+{
+  "model": "courses.lessonmodel",
+  "pk": 5,
+  "fields": {
+    "lesson_title": "Основы PBR-текстурирования",
+    "description": "Что такое Physically Based Rendering и как с ним работать.",
+    "lesson_preview": "lessons/previews/substance.jpg",
+    "video_link": "https://rutube.ru/video/076ffa492d888e8af0963400bc06cc61/",
+    "course_bind": 3,
+    "owner": null
+  }
+},
+{
+  "model": "courses.lessonmodel",
+  "pk": 6,
+  "fields": {
+    "lesson_title": "Экспорт материалов в Unreal Engine",
+    "description": "Как правильно сохранить текстуры и перенести их в игровой движок.",
+    "lesson_preview": "lessons/previews/substance.jpg",
+    "video_link": "https://rutube.ru/video/076ffa492d888e8af0963400bc06cc61/",
+    "course_bind": 3,
+    "owner": null
+  }
+},
+{
+  "model": "courses.lessonmodel",
+  "pk": 7,
+  "fields": {
+    "lesson_title": "Создание ландшафта",
+    "description": "Использование инструментов Landscape для создания реалистичной местности.",
+    "lesson_preview": "lessons/previews/unreal.jpg",
+    "video_link": "https://rutube.ru/video/076ffa492d888e8af0963400bc06cc61/",
+    "course_bind": 4,
+    "owner": null
+  }
+},
+{
+  "model": "courses.lessonmodel",
+  "pk": 8,
+  "fields": {
+    "lesson_title": "Настройка освещения и Lumen",
+    "description": "Работа с динамическим глобальным освещением в UE5.",
+    "lesson_preview": "lessons/previews/unreal.jpg",
+    "video_link": "https://rutube.ru/video/076ffa492d888e8af0963400bc06cc61/",
+    "course_bind": 4,
+    "owner": null
+  }
+},
+{
+  "model": "courses.lessonmodel",
+  "pk": 9,
+  "fields": {
+    "lesson_title": "Введение в процедурную генерацию",
+    "description": "Знакомство с нодовой системой Houdini.",
+    "lesson_preview": "lessons/previews/houdini.jpg",
+    "video_link": "https://rutube.ru/video/076ffa492d888e8af0963400bc06cc61/",
+    "course_bind": 5,
+    "owner": null
+  }
+},
+{
+  "model": "courses.lessonmodel",
+  "pk": 10,
+  "fields": {
+    "lesson_title": "Создание эффекта взрыва",
+    "description": "Симуляция разрушения и дыма с помощью встроенных солверов.",
+    "lesson_preview": "lessons/previews/houdini.jpg",
+    "video_link": "https://rutube.ru/video/076ffa492d888e8af0963400bc06cc61/",
+    "course_bind": 5,
+    "owner": 8
+  }
+},
+{
+  "model": "courses.lessonmodel",
+  "pk": 13,
+  "fields": {
+    "lesson_title": "Знакомство с интерфейсом. Переменные в Blueprints. +1",
+    "description": "Тест + 11111111111111111",
+    "lesson_preview": "lessons/previews/KUqcjywJijTWEW7XEOyrX0QJUsE-AQwiu1ka3SoXiVhR5qAUaIt-BbV0xesmLSR_PPns3vp_J6xczvD.jpg",
+    "video_link": "https://rutube.ru/video/2300d0f75272f3c84b7b622280ce78ba2/",
+    "course_bind": 2,
+    "owner": 7
+  }
+},
+{
+  "model": "courses.lessonmodel",
+  "pk": 14,
+  "fields": {
+    "lesson_title": "Знакомство с интерфейсом. Переменные.",
+    "description": "Раскажем вам про интерфейс Blueprints и каие бывают переменные в С++.",
+    "lesson_preview": "lessons/previews/Скриншот_28_ps1jiGh.06.26_22.48.44.png",
+    "video_link": "https://youtube.com/video/2300d0f75272f3c84b7b622280ce7ba2/",
+    "course_bind": 2,
+    "owner": 7
+  }
+},
+{
+  "model": "courses.lessonmodel",
+  "pk": 15,
+  "fields": {
+    "lesson_title": "Операторы ветвления",
+    "description": "Операторы ветвления",
+    "lesson_preview": "lessons/previews/Скриншот_28_enDGzTR.06.26_22.48.44.png",
+    "video_link": "https://youtube.com/video/2300d0f75272f3c84b7b622280ce7ba2/",
+    "course_bind": 2,
+    "owner": 7
+  }
+},
+{
+  "model": "courses.lessonmodel",
+  "pk": 16,
+  "fields": {
+    "lesson_title": "Трансформация акторов с помощью Bluepints",
+    "description": "Трансформация акторов с помощью Bluepints",
+    "lesson_preview": "lessons/previews/Скриншот_28_gPFwhBg.06.26_22.48.44.png",
+    "video_link": "https://youtube.com/video/2300d0f75272f3c84b7b622280ce7ba2/",
+    "course_bind": 2,
+    "owner": 7
+  }
+},
+{
+  "model": "courses.lessonmodel",
+  "pk": 17,
+  "fields": {
+    "lesson_title": "Инициация событий в Unreal Engine 5",
+    "description": "Инициация событий в Unreal Engine 5",
+    "lesson_preview": "lessons/previews/Скриншот_28_k1L9vo3.06.26_22.48.44.png",
+    "video_link": "https://youtube.com/video/2300d0f75272f3c84b7b622280ce7ba2/",
+    "course_bind": 2,
+    "owner": 7
+  }
+}
+]

@@ -1,0 +1,26 @@
+[
+{
+  "model": "users.subscription",
+  "pk": 2,
+  "fields": {
+    "user": 7,
+    "course": 11
+  }
+},
+{
+  "model": "users.subscription",
+  "pk": 3,
+  "fields": {
+    "user": 7,
+    "course": 1
+  }
+},
+{
+  "model": "users.subscription",
+  "pk": 4,
+  "fields": {
+    "user": 3,
+    "course": 10
+  }
+}
+]
