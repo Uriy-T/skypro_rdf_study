@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   db:
     image: postgres:16
@@ -10,28 +8,37 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${USER}"]
+      test: [ "CMD-SHELL", "pg_isready -U ${USER}" ]
       interval: 5s
       timeout: 5s
       retries: 5
 
   redis:
     image: redis:7-alpine
+    expose:
+      - "6379"
+    volumes:
+      - redis_data/data
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: [ "CMD", "redis-cli", "ping" ]
       interval: 5s
       timeout: 5s
       retries: 5
 
   web:
     build: .
-    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    command: sh -c "python manage.py runserver 0.0.0.0:8000"
     env_file: .env
+    environment:
+      HOST: db
+      REDIS_HOST: redis
     depends_on:
       db:
         condition: service_healthy
       redis:
         condition: service_healthy
+      init:
+        condition: service_completed_successfully
     ports:
       - "8000:8000"
 
@@ -39,17 +46,32 @@ services:
     build: .
     command: celery -A config worker -l INFO -P eventlet
     env_file: .env
+    environment:
+      HOST: db
+      REDIS_HOST: redis
     depends_on:
-      - redis
-      - db
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
+
 
   beat:
     build: .
     command: celery -A config beat -l INFO
     env_file: .env
+    environment:
+      HOST: db
+      REDIS_HOST: redis
     depends_on:
-      - redis
-      - db
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
 
   stripe:
     image: stripe/stripe-cli:latest
@@ -69,6 +91,9 @@ services:
       && python manage.py add_payments
       && python manage.py add_subscription"
     env_file: .env
+    environment:
+      HOST: db
+      REDIS_HOST: redis
     depends_on:
       db:
         condition: service_healthy
@@ -77,3 +102,4 @@ services:
 
 volumes:
   postgres_data:
+  redis_data:
