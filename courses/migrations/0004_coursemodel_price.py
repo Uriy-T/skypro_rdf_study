@@ -6,13 +6,15 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('courses', '0003_coursemodel_owner_lessonmodel_owner'),
+        ("courses", "0003_coursemodel_owner_lessonmodel_owner"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='coursemodel',
-            name='price',
-            field=models.DecimalField(decimal_places=2, default=0.0, max_digits=9, verbose_name='Стоимость курса/урока'),
+            model_name="coursemodel",
+            name="price",
+            field=models.DecimalField(
+                decimal_places=2, default=0.0, max_digits=9, verbose_name="Стоимость курса/урока"
+            ),
         ),
     ]
