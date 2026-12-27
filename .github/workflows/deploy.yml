@@ -28,7 +28,7 @@ jobs:
         run: poetry run flake8 . --max-line-length=120 --exclude=migrations
 
   tests:
-    needs: lint
+    needs: lint_checking
     runs-on: ubuntu-latest
     services:
       postgres:
