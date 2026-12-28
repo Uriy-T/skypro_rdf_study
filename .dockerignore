@@ -18,5 +18,5 @@ venv/
 
 # Docker-файлы
 Dockerfile
-docker-compose_new.yml
+docker-compose.yml
 .dockerignore
