@@ -115,6 +115,7 @@ jobs:
           host: ${{ secrets.SERVER_IP }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
+          port: 2222
           script: |
             if [ ! -d "${{ secrets.DEPLOY_DIR }}/.git" ]; then
             git clone -b feature/my-branch https://github.com/Uriy-T/skypro_rdf_study.git ${{ secrets.DEPLOY_DIR }}
