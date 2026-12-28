@@ -142,7 +142,6 @@ class CreateLessonsAPIView(generics.CreateAPIView):
         return super().post(request, *args, **kwargs)
 
 
-@method_decorator(name="get", decorator=swagger_auto_schema(tags=["lesson"]))
 class ListLessonsAPIView(generics.ListAPIView):
     """
     Получение списка всех уроков с фильтрацией по курсу и по владельцу.
@@ -171,7 +170,7 @@ class ListLessonsAPIView(generics.ListAPIView):
         return queryset.none()
 
     @swagger_auto_schema(
-        tags=["lesson"],  # Твой кастомный тег для группировки
+        tags=["lesson"],
         manual_parameters=[
             openapi.Parameter("page", openapi.IN_QUERY, description="Номер страницы", type=openapi.TYPE_INTEGER),
             openapi.Parameter(
