@@ -22,7 +22,7 @@ class Command(BaseCommand):
         with connection.cursor() as cursor:
             cursor.execute("TRUNCATE TABLE users_mainuser RESTART IDENTITY CASCADE;")
 
-        for user in fixture_reader(USERS_FIXTURE):
+        for user in fixture_reader(USES_FIXTURE):
             pk = user["pk"]
             fields = user["fields"]
 
