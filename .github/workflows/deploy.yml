@@ -70,7 +70,7 @@ jobs:
           DEBUG: 'False'
           ALLOWED_HOSTS: localhost,127.0.0.1
           NAME: drf_study
-          USER: django_admin
+          DB_USER: django_admin
           PASSWORD: admin_pass
           HOST: localhost
           PORT: 5432
