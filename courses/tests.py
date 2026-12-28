@@ -7,7 +7,7 @@ from users.models import MainUser
 from courses.models import LessonModel
 from configuration import PROJECT_ROOT
 
-IMAGES_DIR = PROJECT_ROOT/'tests/media_files/images'
+IMAGES_DIR = PROJECT_ROOT / "tests/media_files/images"
 
 
 class LessonsCreateTest(APITestCase):
@@ -45,19 +45,19 @@ class LessonsCreateTest(APITestCase):
         """
 
         # Превью для курса
-        with open(IMAGES_DIR/"blender.jpg", "rb") as img:
+        with open(IMAGES_DIR / "blender.jpg", "rb") as img:
             self.course_preview = SimpleUploadedFile(
                 "Just_test_course_image.jpg", content=img.read(), content_type="image/jpeg"
             )
 
         # Превью для урока 1
-        with open(IMAGES_DIR/"blender.jpg", "rb") as img:
+        with open(IMAGES_DIR / "blender.jpg", "rb") as img:
             self.lesson1_preview = SimpleUploadedFile(
                 "Just_test_image.jpg", content=img.read(), content_type="image/jpeg"
             )
 
         # Превью для урока 2
-        with open(IMAGES_DIR/"blender.jpg", "rb") as img:
+        with open(IMAGES_DIR / "blender.jpg", "rb") as img:
             self.lesson2_preview = SimpleUploadedFile(
                 "Just_test_image.jpg", content=img.read(), content_type="image/jpeg"
             )
@@ -293,19 +293,19 @@ class LessonsOtherRolesTest(APITestCase):
         """
 
         # Превью для курса
-        with open(IMAGES_DIR/"blender.jpg", "rb") as img:
+        with open(IMAGES_DIR / "blender.jpg", "rb") as img:
             self.course_preview = SimpleUploadedFile(
                 "Just_test_course_image.jpg", content=img.read(), content_type="image/jpeg"
             )
 
         # Превью для урока 1
-        with open(IMAGES_DIR/"blender.jpg", "rb") as img:
+        with open(IMAGES_DIR / "blender.jpg", "rb") as img:
             self.lesson1_preview = SimpleUploadedFile(
                 "Just_test_image.jpg", content=img.read(), content_type="image/jpeg"
             )
 
         # Превью для урока 2
-        with open(IMAGES_DIR/"blender.jpg", "rb") as img:
+        with open(IMAGES_DIR / "blender.jpg", "rb") as img:
             self.lesson2_preview = SimpleUploadedFile(
                 "Just_test_image.jpg", content=img.read(), content_type="image/jpeg"
             )

@@ -39,7 +39,7 @@ class Command(BaseCommand):
             if new_payment.payed_course_id:
                 self.stdout.write(
                     self.style.SUCCESS(
-                        f'Оплата от {new_payment.payment_date} за курс'
+                        f"Оплата от {new_payment.payment_date} за курс"
                         f' "{new_payment.payed_course.course_title}" зарегистрирована.'
                     )
                 )
@@ -47,7 +47,7 @@ class Command(BaseCommand):
             elif new_payment.payed_lesson_id:
                 self.stdout.write(
                     self.style.SUCCESS(
-                        f'Оплата от {new_payment.payment_date} за урок'
+                        f"Оплата от {new_payment.payment_date} за урок"
                         f' "{new_payment.payed_lesson.lesson_title}" зарегистрирована.'
                     )
                 )

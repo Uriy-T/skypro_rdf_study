@@ -1,7 +1,6 @@
 from rest_framework.viewsets import ModelViewSet
 from rest_framework import generics, status
 from drf_yasg.utils import swagger_auto_schema
-from django.utils.decorators import method_decorator
 from drf_yasg import openapi
 
 from courses.models import CourseModel, LessonModel
