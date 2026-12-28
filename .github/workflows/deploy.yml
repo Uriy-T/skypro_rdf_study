@@ -85,6 +85,19 @@ jobs:
 
     steps:
 
+      - name: Check SSH reachability from runner
+        id: ssh_check
+        env:
+          VPS_HOST: ${{ secrets.SERVER_IP }}
+          VPS_PORT: 2222
+        run: |
+          if timeout 15 bash -c 'exec 3<>"/dev/tcp/${VPS_HOST}/${VPS_PORT}"' 2>/dev/null; then
+            echo "reachable=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "reachable=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::SSH port ${VPS_PORT} is not reachable from GitHub runner"
+          fi
+
       - name: Deploy to server
         if: steps.ssh_check.outputs.reachable == 'true'
         uses: appleboy/ssh-action@v1
