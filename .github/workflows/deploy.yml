@@ -81,13 +81,15 @@ jobs:
     needs: tests
     runs-on: ubuntu-latest
 
+
+
     steps:
 
       - name: Check SSH reachability from runner
         id: ssh_check
         env:
           VPS_HOST: ${{ secrets.SERVER_IP }}
-          VPS_PORT: 2222
+          VPS_PORT: 22
         run: |
           if timeout 15 bash -c 'exec 3<>"/dev/tcp/${VPS_HOST}/${VPS_PORT}"' 2>/dev/null; then
             echo "reachable=true" >> "$GITHUB_OUTPUT"
@@ -103,7 +105,6 @@ jobs:
           host: ${{ secrets.SERVER_IP }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
-          port: 2222
           timeout: 120
           script: |
             if [ ! -d "${{ secrets.DEPLOY_DIR }}/.git" ]; then
