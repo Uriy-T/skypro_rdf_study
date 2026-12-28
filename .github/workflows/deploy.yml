@@ -86,11 +86,11 @@ jobs:
       - name: Deploy to server
         run: |
           if [ ! -d "${{ secrets.DEPLOY_DIR }}/.git" ]; then
-          git clone -b feature/my-branch https://github.com/Uriy-T/skypro_rdf_study.git ${{ secrets.DEPLOY_DIR }}
+          git clone -b feature/homework_35_2 https://github.com/Uriy-T/skypro_rdf_study.git ${{ secrets.DEPLOY_DIR }}
           fi
           cd ${{ secrets.DEPLOY_DIR }}
           git fetch origin
-          git checkout feature/my-branch
-          git pull origin feature/my-branch
+          git checkout feature/homework_35_2
+          git pull origin feature/homework_35_2
           docker compose down
           docker compose up -d --build
