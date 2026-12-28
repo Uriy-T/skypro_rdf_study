@@ -4,6 +4,7 @@ from typing import Any
 
 from django.core.management.base import BaseCommand
 from django.db import connection
+from configuration import USES_FIXTURE
 from users.models import MainUser
 
 
