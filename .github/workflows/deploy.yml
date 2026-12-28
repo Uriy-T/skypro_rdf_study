@@ -81,8 +81,6 @@ jobs:
     needs: tests
     runs-on: ubuntu-latest
 
-
-
     steps:
 
       - name: Check SSH reachability from runner
@@ -106,6 +104,7 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           port: 2222
+          timeout: 120
           script: |
             if [ ! -d "${{ secrets.DEPLOY_DIR }}/.git" ]; then
             git clone -b feature/my-branch https://github.com/Uriy-T/skypro_rdf_study.git ${{ secrets.DEPLOY_DIR }}
