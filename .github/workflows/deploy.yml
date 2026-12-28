@@ -83,11 +83,11 @@ jobs:
 
     steps:
 
-      - name: Checkout code
-        uses: actions/checkout@v4
-
       - name: Deploy to server
         run: |
+          if [ ! -d "${{ secrets.DEPLOY_DIR }}/.git" ]; then
+          git clone -b feature/my-branch https://github.com/Uriy-T/skypro_rdf_study.git ${{ secrets.DEPLOY_DIR }}
+          fi
           cd ${{ secrets.DEPLOY_DIR }}
           git fetch origin
           git checkout feature/my-branch
