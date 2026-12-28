@@ -79,40 +79,18 @@ jobs:
 
   deploy:
     needs: tests
-    runs-on: ubuntu-latest
-
-
+    runs-on: [self-hosted, linux, deploy]
 
     steps:
 
-      - name: Check SSH reachability from runner
-        id: ssh_check
-        env:
-          VPS_HOST: ${{ secrets.SERVER_IP }}
-          VPS_PORT: 22
-        run: |
-          if timeout 15 bash -c 'exec 3<>"/dev/tcp/${VPS_HOST}/${VPS_PORT}"' 2>/dev/null; then
-            echo "reachable=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "reachable=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::SSH port ${VPS_PORT} is not reachable from GitHub runner"
-          fi
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Deploy to server
-        if: steps.ssh_check.outputs.reachable == 'true'
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.SERVER_IP }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          timeout: 120
-          script: |
-            if [ ! -d "${{ secrets.DEPLOY_DIR }}/.git" ]; then
-            git clone -b feature/my-branch https://github.com/Uriy-T/skypro_rdf_study.git ${{ secrets.DEPLOY_DIR }}
-            fi
-            cd ${{ secrets.DEPLOY_DIR }}
-            git fetch origin
-            git checkout feature/my-branch
-            git pull origin feature/my-branch
-            docker compose down
-            docker compose up -d --build
+        run: |
+          cd ${{ secrets.DEPLOY_DIR }}
+          git fetch origin
+          git checkout feature/my-branch
+          git pull origin feature/my-branch
+          docker compose down
+          docker compose up -d --build
