@@ -27,7 +27,7 @@ class Command(BaseCommand):
 
         for subscription in subscriptions_data:
             new_subscription = Subscription.objects.create(
-                user_id=subscription.get["user"], course_id=subscription.get["course"]
+                user_id=subscription.get("user"), course_id=subscription.get("course")
             )
 
             self.stdout.write(self.style.SUCCESS(f'Подписка "{new_subscription.pk}" создана.'))
