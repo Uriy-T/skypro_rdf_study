@@ -1,55 +1,83 @@
-version: '3.9'
-
 services:
   db:
     image: postgres:16
     environment:
       POSTGRES_DB: ${NAME}
-      POSTGRES_USER: ${USER}
+      POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${USER}"]
+      test: [ "CMD-SHELL", "pg_isready -U ${USER}" ]
       interval: 5s
       timeout: 5s
       retries: 5
 
   redis:
     image: redis:7-alpine
+    expose:
+      - "6379"
+    volumes:
+      - redis_data:/data
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: [ "CMD", "redis-cli", "ping" ]
       interval: 5s
       timeout: 5s
       retries: 5
 
   web:
     build: .
-    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    command: sh -c "python manage.py collectstatic --noinput
+                 && gunicorn config.wsgi:application --bind 0.0.0.0:8000"
     env_file: .env
+    environment:
+      DEBUG: False
+      HOST: db
+      REDIS_HOST: redis
+      ALLOWED_HOSTS: "84.252.134.85"
     depends_on:
       db:
         condition: service_healthy
       redis:
         condition: service_healthy
+      init:
+        condition: service_completed_successfully
     ports:
       - "8000:8000"
+    volumes:
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
 
   worker:
     build: .
     command: celery -A config worker -l INFO -P eventlet
     env_file: .env
+    environment:
+      HOST: db
+      REDIS_HOST: redis
     depends_on:
-      - redis
-      - db
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
+
 
   beat:
     build: .
     command: celery -A config beat -l INFO
     env_file: .env
+    environment:
+      HOST: db
+      REDIS_HOST: redis
     depends_on:
-      - redis
-      - db
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
 
   stripe:
     image: stripe/stripe-cli:latest
@@ -69,11 +97,27 @@ services:
       && python manage.py add_payments
       && python manage.py add_subscription"
     env_file: .env
+    environment:
+      HOST: db
+      REDIS_HOST: redis
     depends_on:
       db:
         condition: service_healthy
       redis:
         condition: service_healthy
 
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - web
+    volumes:
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+
 volumes:
   postgres_data:
+  redis_data:
+  static_volume:
+  media_volume:

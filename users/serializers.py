@@ -13,7 +13,8 @@ class PaymentsSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Payments
-        fields = '__all__'
+        fields = "__all__"
+
 
 class PaymentInitSerializer(serializers.Serializer):
     course_id = serializers.IntegerField()
@@ -32,27 +33,26 @@ class UsersCreateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = MainUser
-        fields = ['id',
-                  'email',
-                  'password',
-                  'phone_number',
-                  'city',
-                  'avatar',
-                  'last_login',
-                  'is_superuser',
-                  'username',
-                  'first_name',
-                  'last_name',
-                  'is_staff',
-                  'is_active',
-                  'date_joined',
-                  'groups',
-                  'user_permissions'
-                  ]
+        fields = [
+            "id",
+            "email",
+            "password",
+            "phone_number",
+            "city",
+            "avatar",
+            "last_login",
+            "is_superuser",
+            "username",
+            "first_name",
+            "last_name",
+            "is_staff",
+            "is_active",
+            "date_joined",
+            "groups",
+            "user_permissions",
+        ]
 
-        extra_kwargs = {
-            'password': {'write_only': True}
-        }
+        extra_kwargs = {"password": {"write_only": True}}
 
     def validate_password(self, value):
         return make_password(value)
@@ -62,27 +62,29 @@ class UsersRetrieveSerializer(serializers.ModelSerializer):
     """
     Сериализатор получения пользователя/ей.
     """
-    payments_history = PaymentsSerializer(many=True, read_only=True, source='payments')
+
+    payments_history = PaymentsSerializer(many=True, read_only=True, source="payments")
 
     class Meta:
         model = MainUser
-        fields = ['id',
-                  'email',
-                  'phone_number',
-                  'city',
-                  'avatar',
-                  'last_login',
-                  'is_superuser',
-                  'username',
-                  'first_name',
-                  'last_name',
-                  'is_staff',
-                  'is_active',
-                  'date_joined',
-                  'groups',
-                  'user_permissions',
-                  'payments_history'
-                  ]
+        fields = [
+            "id",
+            "email",
+            "phone_number",
+            "city",
+            "avatar",
+            "last_login",
+            "is_superuser",
+            "username",
+            "first_name",
+            "last_name",
+            "is_staff",
+            "is_active",
+            "date_joined",
+            "groups",
+            "user_permissions",
+            "payments_history",
+        ]
 
 
 class UsersUpdateSerializer(serializers.ModelSerializer):
@@ -92,27 +94,26 @@ class UsersUpdateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = MainUser
-        fields = ['id',
-                  'email',
-                  'password',
-                  'phone_number',
-                  'city',
-                  'avatar',
-                  'last_login',
-                  'is_superuser',
-                  'username',
-                  'first_name',
-                  'last_name',
-                  'is_staff',
-                  'is_active',
-                  'date_joined',
-                  'groups',
-                  'user_permissions'
-                  ]
+        fields = [
+            "id",
+            "email",
+            "password",
+            "phone_number",
+            "city",
+            "avatar",
+            "last_login",
+            "is_superuser",
+            "username",
+            "first_name",
+            "last_name",
+            "is_staff",
+            "is_active",
+            "date_joined",
+            "groups",
+            "user_permissions",
+        ]
 
-        extra_kwargs = {
-            'password': {'write_only': True}
-        }
+        extra_kwargs = {"password": {"write_only": True}}
 
     def validate_password(self, value):
         return make_password(value)
@@ -125,16 +126,14 @@ class SubscriptionSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Subscription
-        fields = ['id', 'user', 'course']
-        read_only_fields = ['user']
+        fields = ["id", "user", "course"]
+        read_only_fields = ["user"]
 
     def validate(self, attrs):
-        user = self.context['request'].user
-        course = attrs.get('course')
+        user = self.context["request"].user
+        course = attrs.get("course")
 
         if Subscription.objects.filter(user=user, course=course).exists():
-            raise ValidationError(
-                {"course": "Вы уже подписаны на этот курс."}
-            )
+            raise ValidationError({"course": "Вы уже подписаны на этот курс."})
 
         return attrs

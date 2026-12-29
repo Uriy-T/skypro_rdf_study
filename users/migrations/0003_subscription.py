@@ -8,22 +8,40 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('courses', '0003_coursemodel_owner_lessonmodel_owner'),
-        ('users', '0002_payments'),
+        ("courses", "0003_coursemodel_owner_lessonmodel_owner"),
+        ("users", "0002_payments"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Subscription',
+            name="Subscription",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('course', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='subscribers', to='courses.coursemodel', verbose_name='Подписчики')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='subscriptions', to=settings.AUTH_USER_MODEL, verbose_name='Пользователь')),
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                (
+                    "course",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="subscribers",
+                        to="courses.coursemodel",
+                        verbose_name="Подписчики",
+                    ),
+                ),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="subscriptions",
+                        to=settings.AUTH_USER_MODEL,
+                        verbose_name="Пользователь",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Подписка',
-                'verbose_name_plural': 'Подписки',
-                'constraints': [models.UniqueConstraint(fields=('user', 'course'), name='unique_user_course_subscription')],
+                "verbose_name": "Подписка",
+                "verbose_name_plural": "Подписки",
+                "constraints": [
+                    models.UniqueConstraint(fields=("user", "course"), name="unique_user_course_subscription")
+                ],
             },
         ),
     ]

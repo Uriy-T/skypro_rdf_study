@@ -7,12 +7,14 @@ from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
 
 from users.models import MainUser, Payments, Subscription
-from users.serializers import (UsersRetrieveSerializer,
-                               UsersCreateSerializer,
-                               UsersUpdateSerializer,
-                               PaymentsSerializer,
-                               PaymentInitSerializer,
-                               SubscriptionSerializer)
+from users.serializers import (
+    UsersRetrieveSerializer,
+    UsersCreateSerializer,
+    UsersUpdateSerializer,
+    PaymentsSerializer,
+    PaymentInitSerializer,
+    SubscriptionSerializer,
+)
 
 from users.services import pay_for_course
 
@@ -30,8 +32,8 @@ class CreateUserAPIView(generics.CreateAPIView):
     @swagger_auto_schema(
         responses={
             status.HTTP_201_CREATED: UsersCreateSerializer,
-            status.HTTP_400_BAD_REQUEST: 'Ошибка валидации данных',
-            status.HTTP_500_INTERNAL_SERVER_ERROR: 'Внутренняя ошибка сервера',
+            status.HTTP_400_BAD_REQUEST: "Ошибка валидации данных",
+            status.HTTP_500_INTERNAL_SERVER_ERROR: "Внутренняя ошибка сервера",
         }
     )
     def post(self, request, *args, **kwargs):
@@ -49,8 +51,8 @@ class ListUserAPIView(generics.ListAPIView):
     @swagger_auto_schema(
         responses={
             status.HTTP_200_OK: UsersRetrieveSerializer(many=True),
-            status.HTTP_401_UNAUTHORIZED: 'Неавторизованный доступ',
-            status.HTTP_403_FORBIDDEN: 'Доступ запрещен',
+            status.HTTP_401_UNAUTHORIZED: "Неавторизованный доступ",
+            status.HTTP_403_FORBIDDEN: "Доступ запрещен",
         }
     )
     def get(self, request, *args, **kwargs):
@@ -68,10 +70,10 @@ class SingleUserAPIView(generics.RetrieveAPIView):
     @swagger_auto_schema(
         responses={
             status.HTTP_200_OK: UsersRetrieveSerializer,
-            status.HTTP_401_UNAUTHORIZED: 'Неавторизованный доступ',
-            status.HTTP_403_FORBIDDEN: 'Доступ запрещен',
-            status.HTTP_404_NOT_FOUND: 'Пользователь не найден',
-            status.HTTP_500_INTERNAL_SERVER_ERROR: 'Внутренняя ошибка сервера'
+            status.HTTP_401_UNAUTHORIZED: "Неавторизованный доступ",
+            status.HTTP_403_FORBIDDEN: "Доступ запрещен",
+            status.HTTP_404_NOT_FOUND: "Пользователь не найден",
+            status.HTTP_500_INTERNAL_SERVER_ERROR: "Внутренняя ошибка сервера",
         }
     )
     def get(self, request, *args, **kwargs):
@@ -89,11 +91,11 @@ class UpdateUserAPIView(generics.UpdateAPIView):
     @swagger_auto_schema(
         responses={
             status.HTTP_200_OK: UsersUpdateSerializer,
-            status.HTTP_400_BAD_REQUEST: 'Ошибка валидации',
-            status.HTTP_401_UNAUTHORIZED: 'Неавторизованный доступ',
-            status.HTTP_403_FORBIDDEN: 'Доступ запрещен',
-            status.HTTP_404_NOT_FOUND: 'Пользователь не найден',
-            status.HTTP_500_INTERNAL_SERVER_ERROR: 'Внутренняя ошибка сервера'
+            status.HTTP_400_BAD_REQUEST: "Ошибка валидации",
+            status.HTTP_401_UNAUTHORIZED: "Неавторизованный доступ",
+            status.HTTP_403_FORBIDDEN: "Доступ запрещен",
+            status.HTTP_404_NOT_FOUND: "Пользователь не найден",
+            status.HTTP_500_INTERNAL_SERVER_ERROR: "Внутренняя ошибка сервера",
         }
     )
     def put(self, request, *args, **kwargs):
@@ -109,11 +111,11 @@ class DeleteUserAPIView(generics.DestroyAPIView):
 
     @swagger_auto_schema(
         responses={
-            status.HTTP_204_NO_CONTENT: 'Пользователь успешно удален',
-            status.HTTP_401_UNAUTHORIZED: 'Неавторизованный доступ',
-            status.HTTP_403_FORBIDDEN: 'Доступ запрещен',
-            status.HTTP_404_NOT_FOUND: 'Пользователь не найден',
-            status.HTTP_500_INTERNAL_SERVER_ERROR: 'Внутренняя ошибка сервера'
+            status.HTTP_204_NO_CONTENT: "Пользователь успешно удален",
+            status.HTTP_401_UNAUTHORIZED: "Неавторизованный доступ",
+            status.HTTP_403_FORBIDDEN: "Доступ запрещен",
+            status.HTTP_404_NOT_FOUND: "Пользователь не найден",
+            status.HTTP_500_INTERNAL_SERVER_ERROR: "Внутренняя ошибка сервера",
         }
     )
     def delete(self, request, *args, **kwargs):
@@ -132,23 +134,23 @@ class CreatePaymentAPIView(generics.CreateAPIView):
         responses={
             status.HTTP_201_CREATED: openapi.Response(
                 description="Ссылка на оплату успешно создана",
-                examples={"application/json": {"checkout_url": "https://checkout.stripe.com/..."}}
+                examples={"application/json": {"checkout_url": "https://checkout.stripe.com/..."}},
             ),
-            status.HTTP_400_BAD_REQUEST: 'Ошибка валидации',
-            status.HTTP_401_UNAUTHORIZED: 'Неавторизованный доступ',
-            status.HTTP_403_FORBIDDEN: 'Доступ запрещен',
-            status.HTTP_500_INTERNAL_SERVER_ERROR: 'Внутренняя ошибка сервера'
+            status.HTTP_400_BAD_REQUEST: "Ошибка валидации",
+            status.HTTP_401_UNAUTHORIZED: "Неавторизованный доступ",
+            status.HTTP_403_FORBIDDEN: "Доступ запрещен",
+            status.HTTP_500_INTERNAL_SERVER_ERROR: "Внутренняя ошибка сервера",
         }
     )
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        course_id = serializer.validated_data.get('course_id')
+        course_id = serializer.validated_data.get("course_id")
 
         payment_url = pay_for_course(request.user, course_id)
 
-        return Response({'payment_url': payment_url}, status=status.HTTP_201_CREATED)
+        return Response({"payment_url": payment_url}, status=status.HTTP_201_CREATED)
 
 
 class UserPaymentsListAPI(generics.ListAPIView):
@@ -162,24 +164,29 @@ class UserPaymentsListAPI(generics.ListAPIView):
     queryset = Payments.objects.all()
 
     filter_backends = [DjangoFilterBackend, OrderingFilter]
-    filterset_fields = ('payed_course', 'payed_lesson', 'payment_type')
-    ordering_fields = ('payment_date',)
+    filterset_fields = ("payed_course", "payed_lesson", "payment_type")
+    ordering_fields = ("payment_date",)
 
     @swagger_auto_schema(
         manual_parameters=[
-            openapi.Parameter('payed_course', openapi.IN_QUERY, description="ID курса", type=openapi.TYPE_INTEGER),
-            openapi.Parameter('payed_lesson', openapi.IN_QUERY, description="ID урока", type=openapi.TYPE_INTEGER),
-            openapi.Parameter('payment_type', openapi.IN_QUERY, description="Тип оплаты (transfer, cash)",
-                              type=openapi.TYPE_STRING),
-            openapi.Parameter('ordering', openapi.IN_QUERY, description="Сортировка (например, -payment_date)",
-                              type=openapi.TYPE_STRING),
+            openapi.Parameter("payed_course", openapi.IN_QUERY, description="ID курса", type=openapi.TYPE_INTEGER),
+            openapi.Parameter("payed_lesson", openapi.IN_QUERY, description="ID урока", type=openapi.TYPE_INTEGER),
+            openapi.Parameter(
+                "payment_type", openapi.IN_QUERY, description="Тип оплаты (transfer, cash)", type=openapi.TYPE_STRING
+            ),
+            openapi.Parameter(
+                "ordering",
+                openapi.IN_QUERY,
+                description="Сортировка (например, -payment_date)",
+                type=openapi.TYPE_STRING,
+            ),
         ],
         responses={
             status.HTTP_200_OK: PaymentsSerializer(many=True),
-            status.HTTP_401_UNAUTHORIZED: 'Неавторизованный доступ',
-            status.HTTP_403_FORBIDDEN: 'Доступ запрещен',
-            status.HTTP_500_INTERNAL_SERVER_ERROR: 'Внутренняя ошибка сервера'
-        }
+            status.HTTP_401_UNAUTHORIZED: "Неавторизованный доступ",
+            status.HTTP_403_FORBIDDEN: "Доступ запрещен",
+            status.HTTP_500_INTERNAL_SERVER_ERROR: "Внутренняя ошибка сервера",
+        },
     )
     def get(self, request, *args, **kwargs):
         return super().get(request, *args, **kwargs)
@@ -196,10 +203,10 @@ class SinglePaymentsAPI(generics.RetrieveAPIView):
     @swagger_auto_schema(
         responses={
             status.HTTP_200_OK: PaymentsSerializer,
-            status.HTTP_401_UNAUTHORIZED: 'Неавторизованный доступ',
-            status.HTTP_403_FORBIDDEN: 'Доступ запрещен',
-            status.HTTP_404_NOT_FOUND: 'Платеж не найден',
-            status.HTTP_500_INTERNAL_SERVER_ERROR: 'Внутренняя ошибка сервера'
+            status.HTTP_401_UNAUTHORIZED: "Неавторизованный доступ",
+            status.HTTP_403_FORBIDDEN: "Доступ запрещен",
+            status.HTTP_404_NOT_FOUND: "Платеж не найден",
+            status.HTTP_500_INTERNAL_SERVER_ERROR: "Внутренняя ошибка сервера",
         }
     )
     def get(self, request, *args, **kwargs):
@@ -217,11 +224,11 @@ class UpdatePaymentAPIView(generics.UpdateAPIView):
     @swagger_auto_schema(
         responses={
             status.HTTP_200_OK: PaymentsSerializer,
-            status.HTTP_400_BAD_REQUEST: 'Ошибка валидации (например, неверная сумма)',
-            status.HTTP_401_UNAUTHORIZED: 'Неавторизованный доступ',
-            status.HTTP_403_FORBIDDEN: 'Доступ запрещен',
-            status.HTTP_404_NOT_FOUND: 'Платеж не найден',
-            status.HTTP_500_INTERNAL_SERVER_ERROR: 'Внутренняя ошибка сервера'
+            status.HTTP_400_BAD_REQUEST: "Ошибка валидации (например, неверная сумма)",
+            status.HTTP_401_UNAUTHORIZED: "Неавторизованный доступ",
+            status.HTTP_403_FORBIDDEN: "Доступ запрещен",
+            status.HTTP_404_NOT_FOUND: "Платеж не найден",
+            status.HTTP_500_INTERNAL_SERVER_ERROR: "Внутренняя ошибка сервера",
         }
     )
     def put(self, request, *args, **kwargs):
@@ -237,11 +244,11 @@ class DeletePaymentAPIView(generics.DestroyAPIView):
 
     @swagger_auto_schema(
         responses={
-            status.HTTP_204_NO_CONTENT: 'Платеж успешно удален',
-            status.HTTP_401_UNAUTHORIZED: 'Неавторизованный доступ',
-            status.HTTP_403_FORBIDDEN: 'Доступ запрещен',
-            status.HTTP_404_NOT_FOUND: 'Платеж не найден',
-            status.HTTP_500_INTERNAL_SERVER_ERROR: 'Внутренняя ошибка сервера'
+            status.HTTP_204_NO_CONTENT: "Платеж успешно удален",
+            status.HTTP_401_UNAUTHORIZED: "Неавторизованный доступ",
+            status.HTTP_403_FORBIDDEN: "Доступ запрещен",
+            status.HTTP_404_NOT_FOUND: "Платеж не найден",
+            status.HTTP_500_INTERNAL_SERVER_ERROR: "Внутренняя ошибка сервера",
         }
     )
     def delete(self, request, *args, **kwargs):
@@ -250,10 +257,12 @@ class DeletePaymentAPIView(generics.DestroyAPIView):
 
 # Subscription CRUD________________
 
+
 class CreateSubscriptionAPIView(generics.CreateAPIView):
     """
     Установка подписки на курс
     """
+
     serializer_class = SubscriptionSerializer
     queryset = Subscription.objects.all()
 
@@ -263,10 +272,10 @@ class CreateSubscriptionAPIView(generics.CreateAPIView):
     @swagger_auto_schema(
         responses={
             status.HTTP_201_CREATED: SubscriptionSerializer,
-            status.HTTP_400_BAD_REQUEST: 'Вы уже подписаны на этот курс или переданы неверные данные',
-            status.HTTP_401_UNAUTHORIZED: 'Неавторизованный доступ',
-            status.HTTP_403_FORBIDDEN: 'Доступ запрещен',
-            status.HTTP_500_INTERNAL_SERVER_ERROR: 'Внутренняя ошибка сервера'
+            status.HTTP_400_BAD_REQUEST: "Вы уже подписаны на этот курс или переданы неверные данные",
+            status.HTTP_401_UNAUTHORIZED: "Неавторизованный доступ",
+            status.HTTP_403_FORBIDDEN: "Доступ запрещен",
+            status.HTTP_500_INTERNAL_SERVER_ERROR: "Внутренняя ошибка сервера",
         }
     )
     def post(self, request, *args, **kwargs):
@@ -277,6 +286,7 @@ class DeleteSubscriptionAPIView(generics.DestroyAPIView):
     """
     Снятие подписки на курс
     """
+
     queryset = Subscription.objects.all()
 
     def get_queryset(self):
@@ -284,11 +294,11 @@ class DeleteSubscriptionAPIView(generics.DestroyAPIView):
 
     @swagger_auto_schema(
         responses={
-            status.HTTP_204_NO_CONTENT: 'Подписка успешно отменена',
-            status.HTTP_401_UNAUTHORIZED: 'Неавторизованный доступ',
-            status.HTTP_403_FORBIDDEN: 'Доступ запрещен',
-            status.HTTP_404_NOT_FOUND: 'Подписка не найдена (или принадлежит другому пользователю)',
-            status.HTTP_500_INTERNAL_SERVER_ERROR: 'Внутренняя ошибка сервера'
+            status.HTTP_204_NO_CONTENT: "Подписка успешно отменена",
+            status.HTTP_401_UNAUTHORIZED: "Неавторизованный доступ",
+            status.HTTP_403_FORBIDDEN: "Доступ запрещен",
+            status.HTTP_404_NOT_FOUND: "Подписка не найдена (или принадлежит другому пользователю)",
+            status.HTTP_500_INTERNAL_SERVER_ERROR: "Внутренняя ошибка сервера",
         }
     )
     def delete(self, request, *args, **kwargs):

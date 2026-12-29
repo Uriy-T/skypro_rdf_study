@@ -12,13 +12,13 @@ class StudyMaterialsPermission(permissions.BasePermission):
         """
         Проверка доступа роли к контролеру.
         """
-        groups = set(request.user.groups.values_list('name', flat=True))
+        groups = set(request.user.groups.values_list("name", flat=True))
 
-        if 'Преподаватель' in groups:
+        if "Преподаватель" in groups:
             return True
 
-        if 'Модератор' in groups:
-            if request.method in permissions.SAFE_METHODS or request.method in ['PUT', 'PATCH']:
+        if "Модератор" in groups:
+            if request.method in permissions.SAFE_METHODS or request.method in ["PUT", "PATCH"]:
                 return True
 
         return False
@@ -27,13 +27,13 @@ class StudyMaterialsPermission(permissions.BasePermission):
         """
         Проверка роли на действия с объектом
         """
-        groups = set(request.user.groups.values_list('name', flat=True))
+        groups = set(request.user.groups.values_list("name", flat=True))
 
-        if 'Преподаватель' in groups:
+        if "Преподаватель" in groups:
             return obj.owner == request.user
 
-        if 'Модератор' in groups:
-            if request.method in permissions.SAFE_METHODS or request.method in ['PUT', 'PATCH']:
+        if "Модератор" in groups:
+            if request.method in permissions.SAFE_METHODS or request.method in ["PUT", "PATCH"]:
                 return True
 
         return False
